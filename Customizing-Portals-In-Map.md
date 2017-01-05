@@ -37,7 +37,7 @@ window.plugin.listhubs.setup = function init() {
 If you wanted a "List Portals (no filter)" function that behaved like the standard "Portals list" functionality from the "show list of portals" plugin, you could do something like this:
 
 ```
-// Get the portals in the map without filter any out
+// Get the portals in the map without filtering any out.
 window.plugin.listallportals.getUnfilteredPortals = function () {
     var hubs; // Associative array containing IITC portals - a subset of window.portals
     var isFiltered = false;
