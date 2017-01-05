@@ -1,7 +1,7 @@
-There are a couple of different ways to create your own portals list.
+There are a couple of different ways to create your own portal lists.
 <blockquote>
-The function behind the "Portals In Map" control uses functions from the "show list of portals" IITC plugin that have been generalized to facilitate customized lists. In fact, the function behind the "Portals in Polygons" control uses the same 
-customization approach.
+The function behind the "Portals In Map" control uses functions from the "show list of portals" IITC plugin that have been generalized to facilitate customized lists. In fact, the function behind the "Portals in Polygons" control uses the  
+customization approach described below.
 </blockquote>
 For example, if you want to list out hubs within the bounds of the current map, you could do something like this:
 
