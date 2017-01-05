@@ -15,6 +15,19 @@
 <dd><p>The IITC portals object (used as a map) that contains a list of the cached 
 portal information for the portals in the current and surrounding view.</p>
 </dd>
+<dt><a href="#external_window.plugin.portalslist">window.plugin.portalslist</a></dt>
+<dd><p>The &quot;show list of portals&quot; plugin object, properties, and methods.</p>
+</dd>
+<dt><a href="#external_L.LatLng">L.LatLng</a></dt>
+<dd><p>The Leaflet LatLng class.</p>
+</dd>
+<dt><a href="#external_L.Polyline">L.Polyline</a></dt>
+<dd><p>The Leaflet Polyline class.</p>
+</dd>
+<dt><a href="#external_L.Polygon">L.Polygon</a></dt>
+<dd><p>The Leaflet Polygon class.
+L.GeodesicPolygon and L.GeodesicCircle extend L.Polygon.</p>
+</dd>
 </dl>
 
 <a name="wrapper"></a>
@@ -34,3 +47,32 @@ portal information for the portals in the current and surrounding view.
 
 **Kind**: global external  
 **See**: [Ingress Intel Total Conversion](https://iitc.me/)  
+<a name="external_window.plugin.portalslist"></a>
+
+## window.plugin.portalslist
+The "show list of portals" plugin object, properties, and methods.
+
+**Kind**: global external  
+**See**: ["show list of portals"](http://leafletjs.com/) plugin source code for further information.  
+<a name="external_L.LatLng"></a>
+
+## L.LatLng
+The Leaflet LatLng class.
+
+**Kind**: global external  
+**See**: [Leaflet](http://leafletjs.com/) documentation for further information.  
+<a name="external_L.Polyline"></a>
+
+## L.Polyline
+The Leaflet Polyline class.
+
+**Kind**: global external  
+**See**: [Leaflet](http://leafletjs.com/) documentation for further information.  
+<a name="external_L.Polygon"></a>
+
+## L.Polygon
+The Leaflet Polygon class.
+L.GeodesicPolygon and L.GeodesicCircle extend L.Polygon.
+
+**Kind**: global external  
+**See**: [Leaflet](http://leafletjs.com/) documentation for further information.  
