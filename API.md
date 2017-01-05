@@ -1,7 +1,7 @@
 ## Functions
 
 <dl>
-<dt><a href="#wrapper">wrapper()</a></dt>
+<dt><a href="#wrapper">wrapper(plugin_info)</a></dt>
 <dd><p>Closure function for Portals-in-Polygon.</p>
 <p>Standard IITC wrapper pattern used to create the plugin&#39;s closure when 
 &quot;installed&quot; using <code>document.createElement(&quot;script&quot;.appendChild(document.createTextNode(&#39;(&#39;+ wrapper +&#39;)(&#39;+JSON.stringify(info)+&#39;);&#39;));</code></p>
@@ -32,13 +32,18 @@ L.GeodesicPolygon and L.GeodesicCircle extend L.Polygon.</p>
 
 <a name="wrapper"></a>
 
-## wrapper()
+## wrapper(plugin_info)
 Closure function for Portals-in-Polygon.
 
 Standard IITC wrapper pattern used to create the plugin's closure when 
 "installed" using `document.createElement("script".appendChild(document.createTextNode('('+ wrapper +')('+JSON.stringify(info)+');'));`
 
 **Kind**: global function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| plugin_info | <code>Object</code> | Greasemonkey/Tampermonkey information about the plugin. |
+
 <a name="external_window.portals"></a>
 
 ## window.portals
