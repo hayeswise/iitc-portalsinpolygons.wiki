@@ -21,7 +21,7 @@ window.plugin.listhubs.getHubs = function () {
 
 // Function to be called from the control (link) in the toolbox (or elsewhere).
 window.plugin.listhubs.displayHubs = function () {
-    window.plugin.portalsinpolygons.displayPortals(self.getHubs, "List Hubs");
+    window.plugin.portalsinpolygons.displayPortals(window.plugin.listhubs.getHubs, "List Hubs");
 }
 
 // In setup(), add a control to the toolbox.
