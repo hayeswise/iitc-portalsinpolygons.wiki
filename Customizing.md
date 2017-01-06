@@ -1,7 +1,7 @@
 # Topics
 
-* [Your Own Portal Lists](#Your Own Portal Lists)
-* [Using Non-display Functions](#Using Non-display Functions)
+* [Your Own Portal Lists](#your-own-portal-lists)
+* [Using Non-display Functions](#using-non-display-functions)
 
 # Your Own Portal Lists
 There are a couple of different ways to create your own portal lists.
