@@ -46,22 +46,6 @@ L.GeodesicPolygon and L.GeodesicCircle extend L.Polygon.</p>
 ## portalsinpolygon : <code>function</code>
 Portals-in-Polygon IITC plugin.
 
-
-* [portalsinpolygon](#module_portalsinpolygon) : <code>function</code>
-    * [~keepPortalCallback](#module_portalsinpolygon..keepPortalCallback) : <code>function</code>
-    * [~keepPortalCallback](#module_portalsinpolygon..keepPortalCallback) : <code>function</code>
-
-<a name="module_portalsinpolygon..keepPortalCallback"></a>
-
-### portalsinpolygon~keepPortalCallback : <code>function</code>
-This callback type is called `requestCallback` and is displayed as a global symbol.
-
-**Kind**: inner typedef of <code>[portalsinpolygon](#module_portalsinpolygon)</code>  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| portals | <code>Object</code> | An associative array of IITC portal objects. |
-
 <a name="module_portalsinpolygon..keepPortalCallback"></a>
 
 ### portalsinpolygon~keepPortalCallback : <code>function</code>
@@ -91,7 +75,6 @@ Standard IITC wrapper pattern used to create the plugin's closure when
 
 * [wrapper(plugin_info)](#wrapper)
     * [~self](#wrapper..self) : <code>object</code>
-        * [.getContainedPortals([keepPortalFn])](#wrapper..self.getContainedPortals) ⇒ <code>Object</code>
         * [.getLayerClassName(layer)](#wrapper..self.getLayerClassName) ⇒ <code>String</code>
         * [.getPortalGuidsFilteredByLayerGroup(portals)](#wrapper..self.getPortalGuidsFilteredByLayerGroup) ⇒ <code>Array.&lt;string&gt;</code>
         * [.getPortalsInMapBounds([keepPortalFn])](#wrapper..self.getPortalsInMapBounds) ⇒ <code>Object</code>
@@ -110,7 +93,6 @@ Base context for plugin (required).
 **Kind**: inner namespace of <code>[wrapper](#wrapper)</code>  
 
 * [~self](#wrapper..self) : <code>object</code>
-    * [.getContainedPortals([keepPortalFn])](#wrapper..self.getContainedPortals) ⇒ <code>Object</code>
     * [.getLayerClassName(layer)](#wrapper..self.getLayerClassName) ⇒ <code>String</code>
     * [.getPortalGuidsFilteredByLayerGroup(portals)](#wrapper..self.getPortalGuidsFilteredByLayerGroup) ⇒ <code>Array.&lt;string&gt;</code>
     * [.getPortalsInMapBounds([keepPortalFn])](#wrapper..self.getPortalsInMapBounds) ⇒ <code>Object</code>
@@ -119,21 +101,6 @@ Base context for plugin (required).
     * [.listContainedPortals()](#wrapper..self.listContainedPortals)
     * [.prerequisitePluginsInstalled()](#wrapper..self.prerequisitePluginsInstalled) ⇒ <code>true</code> &#124; <code>false</code>
     * [.setup()](#wrapper..self.setup)
-
-<a name="wrapper..self.getContainedPortals"></a>
-
-#### self.getContainedPortals([keepPortalFn]) ⇒ <code>Object</code>
-Returns an array of IITC portals contained in the polygons and circles
-drawn on the map.<br>
-Checks for layers of type L.Polygon, which includes L.GeodesicPolygon
-and L.GeodesicCircle, and L.Polyline, which in L.GeodesicPolyline.
-
-**Kind**: static method of <code>[self](#wrapper..self)</code>  
-**Returns**: <code>Object</code> - A collection of IITC portals.  
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| [keepPortalFn] | <code>keepPortalCallback</code> &#124; <code>true</code> &#124; <code>false</code> | <code>window.plugin.portalsinpolygon.isPortalDisplayed</code> | If a  callback function is  provided, it will be called and passed the IITC portal object. If keepPortalFn is not a function and is set to  something falsy, the portals will not be filtered.  If keepPortalCallback is not provided, explicitly 	undefined, or something truthy, then the default filtering will be  performed which is to filter portals based on the layer group selections of "Unclaimed Portals", 	"Level 1 Portals" to "Level 8 Portals", "Enlightened" and "Resistance". |
 
 <a name="wrapper..self.getLayerClassName"></a>
 
