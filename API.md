@@ -2,7 +2,29 @@
 
 <dl>
 <dt><a href="#module_portalsinpolygon">portalsinpolygon</a> : <code>function</code></dt>
-<dd><p>Portals-in-Polygon IITC plugin.</p>
+<dd><p>Portals-in-Polygon IITC plugin.  The plugin and its members can be accessed via 
+<code>window.plugin.portalsinpolygon</code>.</p>
+</dd>
+</dl>
+
+## Members
+
+<dl>
+<dt><a href="#bringPortalsToFront">bringPortalsToFront</a></dt>
+<dd><p>Bring portals to the front of the draw layers so that you can click on
+them after drawing a circle or polygon over the portals.
+<br>
+Thanks to Zaso&#39;s &quot;Bring Portals To Front&quot; at
+<a href="http://www.giacintogarcea.com/ingress/iitc/bring-portals-to-front-by-zaso.meta.js"> Zaso Items</a>.</p>
+</dd>
+<dt><a href="#displayPortals">displayPortals</a></dt>
+<dd><p>Displays portals.  The portals are filtered based on selections in the layer chooser.
+<br>
+This function is generalized version of the <code>window.plugin.portalslist.displayPL</code> function.</p>
+</dd>
+<dt><a href="#displayContainedPortals">displayContainedPortals</a></dt>
+<dd><p>Displays the portals contain in, and on the perimeter, of drawn polygons
+and on any lines.</p>
 </dd>
 </dl>
 
@@ -44,20 +66,71 @@ L.GeodesicPolygon and L.GeodesicCircle extend L.Polygon.</p>
 <a name="module_portalsinpolygon"></a>
 
 ## portalsinpolygon : <code>function</code>
-Portals-in-Polygon IITC plugin.
+Portals-in-Polygon IITC plugin.  The plugin and its members can be accessed via 
+`window.plugin.portalsinpolygon`.
+
+
+* [portalsinpolygon](#module_portalsinpolygon) : <code>function</code>
+    * [~getPortalsCallback](#module_portalsinpolygon..getPortalsCallback) ⇒ <code>Object</code>
+    * [~keepPortalCallback](#module_portalsinpolygon..keepPortalCallback) : <code>function</code>
+
+<a name="module_portalsinpolygon..getPortalsCallback"></a>
+
+### portalsinpolygon~getPortalsCallback ⇒ <code>Object</code>
+A getPortalsCallback function returns returns an associative array of IITC portals (typically a subset 
+of `window.portals`).
+
+**Kind**: inner typedef of <code>[portalsinpolygon](#module_portalsinpolygon)</code>  
+**Returns**: <code>Object</code> - An associative array of IITC portals.  
+**See**
+
+- [displayPortals](#displayPortals)
+- [displayContainedPortals](#displayContainedPortals)
 
 <a name="module_portalsinpolygon..keepPortalCallback"></a>
 
 ### portalsinpolygon~keepPortalCallback : <code>function</code>
-Returns true if the the provided portal passes the test implemented by the callback function.  Used to determine
-if the portal should be displayed in the list of portals.
+A keepPortalCallback function returns true if the the provided portal passes the test implemented by the 
+callback function.  The callback is used to determine if the portal should be displayed in the list of portals.
 
 **Kind**: inner typedef of <code>[portalsinpolygon](#module_portalsinpolygon)</code>  
+**See**: [getPortalsInMapBounds](getPortalsInMapBounds)  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | portal | <code>Object</code> | An IITC portal object. |
 
+<a name="bringPortalsToFront"></a>
+
+## bringPortalsToFront
+Bring portals to the front of the draw layers so that you can click on
+them after drawing a circle or polygon over the portals.
+<br>
+Thanks to Zaso's "Bring Portals To Front" at
+<a href="http://www.giacintogarcea.com/ingress/iitc/bring-portals-to-front-by-zaso.meta.js"> Zaso Items</a>.
+
+**Kind**: global variable  
+<a name="displayPortals"></a>
+
+## displayPortals
+Displays portals.  The portals are filtered based on selections in the layer chooser.
+<br>
+This function is generalized version of the `window.plugin.portalslist.displayPL` function.
+
+**Kind**: global variable  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [getPortalsFn] | <code>getPortalsCallback</code> |  | Optional. An callback function that returns an associative array of IITC 	portals. If the function is not provided or set to undefined, the portals in the current map bounds will be 	used. |
+| [title] | <code>String</code> | <code>&quot;Portal List&quot;</code> | Optional. A title for the portal list dialog.  The default is  "Portal list". |
+
+<a name="displayContainedPortals"></a>
+
+## displayContainedPortals
+Displays the portals contain in, and on the perimeter, of drawn polygons
+and on any lines.
+
+**Kind**: global variable  
 <a name="wrapper"></a>
 
 ## wrapper(plugin_info)
@@ -70,126 +143,174 @@ Standard IITC wrapper pattern used to create the plugin's closure when
 
 | Param | Type | Description |
 | --- | --- | --- |
-| plugin_info | <code>Object</code> | Greasemonkey/Tampermonkey information about the plugin. |
+| plugin_info | <code>Object</code> | Object containing Greasemonkey/Tampermonkey information about the plugin. |
+| plugin_info.script | <code>string</code> | Greasemonkey/Tampermonkey information about the plugin. |
+| plugin_info.script.version | <code>string</code> | GM_info.script.version. |
+| plugin_info.script.name | <code>string</code> | GM_info.script.name. |
+| plugin_info.script.description | <code>string</code> | GM_info.script.description. |
 
 
 * [wrapper(plugin_info)](#wrapper)
-    * [~self](#wrapper..self) : <code>object</code>
-        * [.getLayerClassName(layer)](#wrapper..self.getLayerClassName) ⇒ <code>String</code>
-        * [.getPortalGuidsFilteredByLayerGroup(portals)](#wrapper..self.getPortalGuidsFilteredByLayerGroup) ⇒ <code>Array.&lt;string&gt;</code>
-        * [.getPortalsInMapBounds([keepPortalFn])](#wrapper..self.getPortalsInMapBounds) ⇒ <code>Object</code>
-        * [.getToolboxControls()](#wrapper..self.getToolboxControls) ⇒ <code>Object</code>
-        * [.isPortalDisplayed(portal)](#wrapper..self.isPortalDisplayed) ⇒ <code>Object</code> &#124; <code>null</code>
-        * [.listContainedPortals()](#wrapper..self.listContainedPortals)
-        * [.prerequisitePluginsInstalled()](#wrapper..self.prerequisitePluginsInstalled) ⇒ <code>true</code> &#124; <code>false</code>
-        * [.setup()](#wrapper..self.setup)
-    * [~test()](#wrapper..test)
+    * [~portalsinpolygon](#wrapper..portalsinpolygon) : <code>object</code>
+        * [.requiredPlugins](#wrapper..portalsinpolygon.requiredPlugins) : <code>Array</code>
+        * [.layerChooserName](#wrapper..portalsinpolygon.layerChooserName)
+        * [.formattedPortalList(portals, guids)](#wrapper..portalsinpolygon.formattedPortalList) ⇒ <code>true</code> &#124; <code>false</code>
+        * [.getContainedPortals([keepPortalFn])](#wrapper..portalsinpolygon.getContainedPortals) ⇒ <code>Object</code>
+        * [.getLayerClassName(layer)](#wrapper..portalsinpolygon.getLayerClassName) ⇒ <code>String</code>
+        * [.getPortalGuidsFilteredByLayerGroup(portals)](#wrapper..portalsinpolygon.getPortalGuidsFilteredByLayerGroup) ⇒ <code>Array.&lt;string&gt;</code>
+        * [.getPortalsInMapBounds([keepPortalFn])](#wrapper..portalsinpolygon.getPortalsInMapBounds) ⇒ <code>Object</code>
+        * [.getToolboxControls()](#wrapper..portalsinpolygon.getToolboxControls) ⇒ <code>Object</code>
+        * [.isPortalDisplayed(portal)](#wrapper..portalsinpolygon.isPortalDisplayed) ⇒ <code>Object</code> &#124; <code>null</code>
+        * [.listContainedPortals()](#wrapper..portalsinpolygon.listContainedPortals)
+        * [.prerequisitePluginsInstalled()](#wrapper..portalsinpolygon.prerequisitePluginsInstalled) ⇒ <code>boolean</code>
+        * [.setup()](#wrapper..portalsinpolygon.setup)
 
-<a name="wrapper..self"></a>
+<a name="wrapper..portalsinpolygon"></a>
 
-### wrapper~self : <code>object</code>
-Base context for plugin (required).
+### wrapper~portalsinpolygon : <code>object</code>
+Portals-in-Polygon namespace.  `self` is set to window.plugin.portalsinpolygon.
 
 **Kind**: inner namespace of <code>[wrapper](#wrapper)</code>  
 
-* [~self](#wrapper..self) : <code>object</code>
-    * [.getLayerClassName(layer)](#wrapper..self.getLayerClassName) ⇒ <code>String</code>
-    * [.getPortalGuidsFilteredByLayerGroup(portals)](#wrapper..self.getPortalGuidsFilteredByLayerGroup) ⇒ <code>Array.&lt;string&gt;</code>
-    * [.getPortalsInMapBounds([keepPortalFn])](#wrapper..self.getPortalsInMapBounds) ⇒ <code>Object</code>
-    * [.getToolboxControls()](#wrapper..self.getToolboxControls) ⇒ <code>Object</code>
-    * [.isPortalDisplayed(portal)](#wrapper..self.isPortalDisplayed) ⇒ <code>Object</code> &#124; <code>null</code>
-    * [.listContainedPortals()](#wrapper..self.listContainedPortals)
-    * [.prerequisitePluginsInstalled()](#wrapper..self.prerequisitePluginsInstalled) ⇒ <code>true</code> &#124; <code>false</code>
-    * [.setup()](#wrapper..self.setup)
+* [~portalsinpolygon](#wrapper..portalsinpolygon) : <code>object</code>
+    * [.requiredPlugins](#wrapper..portalsinpolygon.requiredPlugins) : <code>Array</code>
+    * [.layerChooserName](#wrapper..portalsinpolygon.layerChooserName)
+    * [.formattedPortalList(portals, guids)](#wrapper..portalsinpolygon.formattedPortalList) ⇒ <code>true</code> &#124; <code>false</code>
+    * [.getContainedPortals([keepPortalFn])](#wrapper..portalsinpolygon.getContainedPortals) ⇒ <code>Object</code>
+    * [.getLayerClassName(layer)](#wrapper..portalsinpolygon.getLayerClassName) ⇒ <code>String</code>
+    * [.getPortalGuidsFilteredByLayerGroup(portals)](#wrapper..portalsinpolygon.getPortalGuidsFilteredByLayerGroup) ⇒ <code>Array.&lt;string&gt;</code>
+    * [.getPortalsInMapBounds([keepPortalFn])](#wrapper..portalsinpolygon.getPortalsInMapBounds) ⇒ <code>Object</code>
+    * [.getToolboxControls()](#wrapper..portalsinpolygon.getToolboxControls) ⇒ <code>Object</code>
+    * [.isPortalDisplayed(portal)](#wrapper..portalsinpolygon.isPortalDisplayed) ⇒ <code>Object</code> &#124; <code>null</code>
+    * [.listContainedPortals()](#wrapper..portalsinpolygon.listContainedPortals)
+    * [.prerequisitePluginsInstalled()](#wrapper..portalsinpolygon.prerequisitePluginsInstalled) ⇒ <code>boolean</code>
+    * [.setup()](#wrapper..portalsinpolygon.setup)
 
-<a name="wrapper..self.getLayerClassName"></a>
+<a name="wrapper..portalsinpolygon.requiredPlugins"></a>
 
-#### self.getLayerClassName(layer) ⇒ <code>String</code>
+#### portalsinpolygon.requiredPlugins : <code>Array</code>
+An array of objects describing the required plugins.  Each object has
+has the properties `object` and `name`.  The `name` value appears in
+messaging if there are missing plugins.
+
+**Kind**: static property of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
+<a name="wrapper..portalsinpolygon.layerChooserName"></a>
+
+#### portalsinpolygon.layerChooserName
+Used when calling `window.isLayerGroupDisplayed(<String> name)`. E.g.,
+`window.isLayerGroupDisplayed(portalsinpolygon.layerChooserName[portal.options.data.level])`.
+
+**Kind**: static property of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
+<a name="wrapper..portalsinpolygon.formattedPortalList"></a>
+
+#### portalsinpolygon.formattedPortalList(portals, guids) ⇒ <code>true</code> &#124; <code>false</code>
+Gets and formats the portal information that will be used in the portal list display.
+<br>
+This function is based on a modified version of the
+`window.plugin.portalslist.getPortals` function.
+
+**Kind**: static method of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
+**Returns**: <code>true</code> &#124; <code>false</code> - Returns true if there are one or more portals;
+	otherwise, returns false.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| portals | <code>Object</code> | An associative array of IITC portals. |
+| guids | <code>Array</code> | [Optional] An array of guids for getting portals from the portals object.    If not provided, the guids will be obtained from the portals object. |
+
+<a name="wrapper..portalsinpolygon.getContainedPortals"></a>
+
+#### portalsinpolygon.getContainedPortals([keepPortalFn]) ⇒ <code>Object</code>
+Returns an array of IITC portals contained in the polygons and circles
+drawn on the map.<br>
+Checks for layers of type L.Polygon, which includes L.GeodesicPolygon
+and L.GeodesicCircle, and L.Polyline, which in L.GeodesicPolyline.
+
+**Kind**: static method of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
+**Returns**: <code>Object</code> - A collection of IITC portals.  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [keepPortalFn] | <code>keepPortalCallback</code> &#124; <code>true</code> &#124; <code>false</code> | <code>window.plugin.portalsinpolygon.isPortalDisplayed</code> | If a  callback function is  provided, it will be called and passed the IITC portal object. If keepPortalFn is not a function and is set to  something falsy, the portals will not be filtered.  If keepPortalCallback is not provided, explicitly 	undefined, or something truthy, then the default filtering will be  performed which is to filter portals based on the layer group selections of "Unclaimed Portals", 	"Level 1 Portals" to "Level 8 Portals", "Enlightened" and "Resistance". |
+
+<a name="wrapper..portalsinpolygon.getLayerClassName"></a>
+
+#### portalsinpolygon.getLayerClassName(layer) ⇒ <code>String</code>
 Returns a string representation of the layer class (e.g., "L.GeodesicPolygon" and "L.Marker").
 
-**Kind**: static method of <code>[self](#wrapper..self)</code>  
+**Kind**: static method of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
 **Returns**: <code>String</code> - A string representation of the layer class.  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | layer | <code>L.Layer</code> | An object whose class extends L.Layer. |
 
-<a name="wrapper..self.getPortalGuidsFilteredByLayerGroup"></a>
+<a name="wrapper..portalsinpolygon.getPortalGuidsFilteredByLayerGroup"></a>
 
-#### self.getPortalGuidsFilteredByLayerGroup(portals) ⇒ <code>Array.&lt;string&gt;</code>
+#### portalsinpolygon.getPortalGuidsFilteredByLayerGroup(portals) ⇒ <code>Array.&lt;string&gt;</code>
 Returns a set of guids belonging to the portals filtered by the layer group selections of
 "Unclaimed Portals", "Level 1 Portals" to "Level 8 Portals", "Enlightened" and "Resistance".
 
-**Kind**: static method of <code>[self](#wrapper..self)</code>  
+**Kind**: static method of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
 **Returns**: <code>Array.&lt;string&gt;</code> - An array of portal guids.  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | portals | <code>Object</code> | An associative array of IITC portal objects. |
 
-<a name="wrapper..self.getPortalsInMapBounds"></a>
+<a name="wrapper..portalsinpolygon.getPortalsInMapBounds"></a>
 
-#### self.getPortalsInMapBounds([keepPortalFn]) ⇒ <code>Object</code>
+#### portalsinpolygon.getPortalsInMapBounds([keepPortalFn]) ⇒ <code>Object</code>
 Returns the portals within the displayed map boundaries.
 
-**Kind**: static method of <code>[self](#wrapper..self)</code>  
+**Kind**: static method of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
 **Returns**: <code>Object</code> - An associative array of IITC portal objects (a subset of `window.portals`).  
-**Todo**
-
-- [ ] refactor this to accept an optional filter function {(function|true|false)}
-
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| [keepPortalFn] | <code>keepPortalCallback</code> &#124; <code>true</code> &#124; <code>false</code> | <code>self.isPortalDisplayed</code> | If a callback function is  provided, it will be called and passed the IITC portal object. If keepPortalFn is not a function and is set to  something falsy, the portals will not be filtered.  If keepPortalCallback is not provided, explicitly 	undefined, or something truthy, then the default filtering will be  performed which is to filter portals based on the layer group selections of "Unclaimed Portals", 	"Level 1 Portals" to "Level 8 Portals", "Enlightened" and "Resistance". |
+| [keepPortalFn] | <code>keepPortalCallback</code> &#124; <code>true</code> &#124; <code>false</code> | <code>portalsinpolygon.isPortalDisplayed</code> | If a callback function is  provided, it will be called and passed the IITC portal object. If keepPortalFn is not a function and is set to  something falsy, the portals will not be filtered.  If keepPortalCallback is not provided, explicitly 	undefined, or something truthy, then the default filtering will be  performed which is to filter portals based on the layer group selections of "Unclaimed Portals", 	"Level 1 Portals" to "Level 8 Portals", "Enlightened" and "Resistance". |
 
-<a name="wrapper..self.getToolboxControls"></a>
+<a name="wrapper..portalsinpolygon.getToolboxControls"></a>
 
-#### self.getToolboxControls() ⇒ <code>Object</code>
+#### portalsinpolygon.getToolboxControls() ⇒ <code>Object</code>
 Returns the DOM elements containing the plugin controls to be appended to the IITC toolbox.
 <br>
 Intentioinally public to allow friendly plugins the ability to group and hide controls.
 
-**Kind**: static method of <code>[self](#wrapper..self)</code>  
+**Kind**: static method of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
 **Returns**: <code>Object</code> - DOM elements.  
-<a name="wrapper..self.isPortalDisplayed"></a>
+<a name="wrapper..portalsinpolygon.isPortalDisplayed"></a>
 
-#### self.isPortalDisplayed(portal) ⇒ <code>Object</code> &#124; <code>null</code>
+#### portalsinpolygon.isPortalDisplayed(portal) ⇒ <code>Object</code> &#124; <code>null</code>
 Returns the portal if it is displayed based on the the layer group selections of "Unclaimed Portals",
 "Level 1 Portals" to "Level 8 Portals", "Enlightened" and "Resistance".  Returns null if it is not
 displayed.
 
-**Kind**: static method of <code>[self](#wrapper..self)</code>  
+**Kind**: static method of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
 **Returns**: <code>Object</code> &#124; <code>null</code> - The IITC portal object or null.  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | portal | <code>Object</code> | An IITC portal object. |
 
-<a name="wrapper..self.listContainedPortals"></a>
+<a name="wrapper..portalsinpolygon.listContainedPortals"></a>
 
-#### self.listContainedPortals()
+#### portalsinpolygon.listContainedPortals()
 Lists out portals in polygons and circles.
 
-**Kind**: static method of <code>[self](#wrapper..self)</code>  
-<a name="wrapper..self.prerequisitePluginsInstalled"></a>
+**Kind**: static method of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
+<a name="wrapper..portalsinpolygon.prerequisitePluginsInstalled"></a>
 
-#### self.prerequisitePluginsInstalled() ⇒ <code>true</code> &#124; <code>false</code>
+#### portalsinpolygon.prerequisitePluginsInstalled() ⇒ <code>boolean</code>
 Checks if the pre-requisite plugins are installed.  If not, displays an alert.
 
-**Kind**: static method of <code>[self](#wrapper..self)</code>  
-<a name="wrapper..self.setup"></a>
+**Kind**: static method of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
+<a name="wrapper..portalsinpolygon.setup"></a>
 
-#### self.setup()
+#### portalsinpolygon.setup()
 Setup function called by IITC.
 
-**Kind**: static method of <code>[self](#wrapper..self)</code>  
-<a name="wrapper..test"></a>
-
-### wrapper~test()
-JSDoc test function.
-
-**Kind**: inner method of <code>[wrapper](#wrapper)</code>  
+**Kind**: static method of <code>[portalsinpolygon](#wrapper..portalsinpolygon)</code>  
 <a name="external_window.map"></a>
 
 ## window.map
