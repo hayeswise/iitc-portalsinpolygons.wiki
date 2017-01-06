@@ -1,7 +1,7 @@
 ## Modules
 
 <dl>
-<dt><a href="#wise-portalsinpolygon.module_user">user</a></dt>
+<dt><a href="#module_portalsinpolygon">portalsinpolygon</a> : <code>function</code></dt>
 <dd><p>Portals-in-Polygon IITC plugin.</p>
 </dd>
 </dl>
@@ -41,34 +41,34 @@ L.GeodesicPolygon and L.GeodesicCircle extend L.Polygon.</p>
 </dd>
 </dl>
 
-<a name="wise-portalsinpolygon.module_user"></a>
+<a name="module_portalsinpolygon"></a>
 
-## user
+## portalsinpolygon : <code>function</code>
 Portals-in-Polygon IITC plugin.
 
 
-* [user](#wise-portalsinpolygon.module_user)
-    * [~keepPortalCallback](#wise-portalsinpolygon.module_user..keepPortalCallback) : <code>function</code>
-    * [~keepPortalCallback](#wise-portalsinpolygon.module_user..keepPortalCallback) : <code>function</code>
+* [portalsinpolygon](#module_portalsinpolygon) : <code>function</code>
+    * [~keepPortalCallback](#module_portalsinpolygon..keepPortalCallback) : <code>function</code>
+    * [~keepPortalCallback](#module_portalsinpolygon..keepPortalCallback) : <code>function</code>
 
-<a name="wise-portalsinpolygon.module_user..keepPortalCallback"></a>
+<a name="module_portalsinpolygon..keepPortalCallback"></a>
 
-### user~keepPortalCallback : <code>function</code>
+### portalsinpolygon~keepPortalCallback : <code>function</code>
 This callback type is called `requestCallback` and is displayed as a global symbol.
 
-**Kind**: inner typedef of <code>[user](#wise-portalsinpolygon.module_user)</code>  
+**Kind**: inner typedef of <code>[portalsinpolygon](#module_portalsinpolygon)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | portals | <code>Object</code> | An associative array of IITC portal objects. |
 
-<a name="wise-portalsinpolygon.module_user..keepPortalCallback"></a>
+<a name="module_portalsinpolygon..keepPortalCallback"></a>
 
-### user~keepPortalCallback : <code>function</code>
+### portalsinpolygon~keepPortalCallback : <code>function</code>
 Returns true if the the provided portal passes the test implemented by the callback function.  Used to determine
 if the portal should be displayed in the list of portals.
 
-**Kind**: inner typedef of <code>[user](#wise-portalsinpolygon.module_user)</code>  
+**Kind**: inner typedef of <code>[portalsinpolygon](#module_portalsinpolygon)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
