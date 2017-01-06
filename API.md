@@ -3,7 +3,8 @@
 <dl>
 <dt><a href="#module_portalsinpolygon">portalsinpolygon</a> : <code>function</code></dt>
 <dd><p>Portals-in-Polygon IITC plugin.  The plugin and its members can be accessed via 
-<code>window.plugin.portalsinpolygon</code>.</p>
+<code>window.plugin.portalsinpolygon</code>.  The &quot;public&quot; members are documented as module members while the more 
+friend and private members are documented as part of the <code>wrapper</code> function.</p>
 </dd>
 </dl>
 
@@ -48,6 +49,10 @@ and on any lines.</p>
 <dd><p>The IITC portals object (used as a map) that contains a list of the cached
 portal information for the portals in the current and surrounding view.</p>
 </dd>
+<dt><a href="#external_window.Render">window.Render</a></dt>
+<dd><p>The map data render class which handles rendering into Leaflet the JSON data from the servers.  Needed to access 
+<code>window.Render.prototype.bringPortalsToFront</code>.</p>
+</dd>
 <dt><a href="#external_window.plugin.portalslist">window.plugin.portalslist</a></dt>
 <dd><p>The &quot;show list of portals&quot; plugin object, properties, and methods.</p>
 </dd>
@@ -67,12 +72,14 @@ L.GeodesicPolygon and L.GeodesicCircle extend L.Polygon.</p>
 
 ## portalsinpolygon : <code>function</code>
 Portals-in-Polygon IITC plugin.  The plugin and its members can be accessed via 
-`window.plugin.portalsinpolygon`.
+`window.plugin.portalsinpolygon`.  The "public" members are documented as module members while the more 
+friend and private members are documented as part of the `wrapper` function.
 
+**See**: [wrapper](#wrapper)  
 
 * [portalsinpolygon](#module_portalsinpolygon) : <code>function</code>
     * [~getPortalsCallback](#module_portalsinpolygon..getPortalsCallback) ⇒ <code>Object</code>
-    * [~keepPortalCallback](#module_portalsinpolygon..keepPortalCallback) : <code>function</code>
+    * [~keepPortalCallback](#module_portalsinpolygon..keepPortalCallback) ⇒ <code>boolean</code>
 
 <a name="module_portalsinpolygon..getPortalsCallback"></a>
 
@@ -89,11 +96,12 @@ of `window.portals`).
 
 <a name="module_portalsinpolygon..keepPortalCallback"></a>
 
-### portalsinpolygon~keepPortalCallback : <code>function</code>
+### portalsinpolygon~keepPortalCallback ⇒ <code>boolean</code>
 A keepPortalCallback function returns true if the the provided portal passes the test implemented by the 
 callback function.  The callback is used to determine if the portal should be displayed in the list of portals.
 
 **Kind**: inner typedef of <code>[portalsinpolygon](#module_portalsinpolygon)</code>  
+**Returns**: <code>boolean</code> - True if the portal should be kept.  False if the portal should be ignored.  
 **See**: [getPortalsInMapBounds](getPortalsInMapBounds)  
 
 | Param | Type | Description |
@@ -168,7 +176,7 @@ Standard IITC wrapper pattern used to create the plugin's closure when
 <a name="wrapper..portalsinpolygon"></a>
 
 ### wrapper~portalsinpolygon : <code>object</code>
-Portals-in-Polygon namespace.  `self` is set to window.plugin.portalsinpolygon.
+Portals-in-Polygon namespace.  `portalsinpolygon` is set to `window.plugin.portalsinpolygon`.
 
 **Kind**: inner namespace of <code>[wrapper](#wrapper)</code>  
 
@@ -323,6 +331,14 @@ The IITC map object (a Leaflet map).
 ## window.portals
 The IITC portals object (used as a map) that contains a list of the cached
 portal information for the portals in the current and surrounding view.
+
+**Kind**: global external  
+**See**: [Ingress Intel Total Conversion](https://iitc.me/)  
+<a name="external_window.Render"></a>
+
+## window.Render
+The map data render class which handles rendering into Leaflet the JSON data from the servers.  Needed to access 
+`window.Render.prototype.bringPortalsToFront`.
 
 **Kind**: global external  
 **See**: [Ingress Intel Total Conversion](https://iitc.me/)  
