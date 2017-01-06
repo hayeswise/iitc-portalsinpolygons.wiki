@@ -13,7 +13,7 @@ For example, if you want to list out hubs within the bounds of the current map, 
 
 ```
 // The keepPortalCallback function passed to getPortalsInMapBounds().
-window.plugin.listhubs.isHub(portal) {
+window.plugin.listhubs.isHub = function(portal) {
    var NUM_LINKS_FOR_HUB = 6;
    return (window.getPortalLinksCount(portal.options.guid) >= NUM_LINKS_FOR_HUB);
 };
@@ -21,19 +21,25 @@ window.plugin.listhubs.isHub(portal) {
 // Get the portals that are hubs
 window.plugin.listhubs.getHubs = function () {
     var hubs; // Associative array containing IITC portals - a subset of window.portals
-    hubs = window.plugin.portalsinpolygons.getPortalsInMapBounds(isHub); 
+    hubs = window.plugin.portalsinpolygons.getPortalsInMapBounds(isHub);
     return hubs;
 };
 
 // Function to be called from the control (link) in the toolbox (or elsewhere).
 window.plugin.listhubs.displayHubs = function () {
     window.plugin.portalsinpolygons.displayPortals(window.plugin.listhubs.getHubs, "List Hubs");
-}
+};
 
 // In setup(), add a control to the toolbox.
 window.plugin.listhubs.setup = function init() {
+  if (window.plugin.portalsinpolygons === undefined) {
+     var msg = 'IITC plugin "List Hubs" requires IITC plugin "Portals-in-Polygons".';
+     console.warn(msg);
+     alert(msg);
+     return;
+   }
    ...
-   var controls = '<a id="listhubs-control" onclick="window.plugin.portalsinpolygon.displayHubs();false;" title="Display a list of hubs.">List Hubs</a>'
+   var controls = '<a id="listhubs-control" onclick="window.plugin.portalsinpolygon.displayHubs();false;" title="Display a list of hubs.">List Hubs</a>';
    jQuery("#toolbox").append(controls);
    ...
 }
