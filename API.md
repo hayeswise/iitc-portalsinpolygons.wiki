@@ -206,9 +206,10 @@ Standard IITC wrapper pattern used to create the plugin's closure when
     * [~portalsinpolygons](#wrapper..portalsinpolygons) : <code>object</code>
         * [.requiredPlugins](#wrapper..portalsinpolygons.requiredPlugins) : <code>Array</code>
         * [.layerChooserName](#wrapper..portalsinpolygons.layerChooserName)
-        * [.formattedPortalList(portals, guids)](#wrapper..portalsinpolygons.formattedPortalList) ⇒ <code>true</code> &#124; <code>false</code>
+        * [.formattedPortalList(portals)](#wrapper..portalsinpolygons.formattedPortalList) ⇒
         * [.getLayerClassName(layer)](#wrapper..portalsinpolygons.getLayerClassName) ⇒ <code>String</code>
         * [.getPortalGuidsFilteredByLayerGroup(portals)](#wrapper..portalsinpolygons.getPortalGuidsFilteredByLayerGroup) ⇒ <code>Array.&lt;string&gt;</code>
+        * [.normalizeDisplayBounds(bounds)](#wrapper..portalsinpolygons.normalizeDisplayBounds)
         * [.getToolboxControls()](#wrapper..portalsinpolygons.getToolboxControls) ⇒ <code>Object</code>
         * [.isPortalDisplayed(portal)](#wrapper..portalsinpolygons.isPortalDisplayed) ⇒ <code>Object</code> &#124; <code>null</code>
         * [.listContainedPortals()](#wrapper..portalsinpolygons.listContainedPortals)
@@ -225,9 +226,10 @@ Portals-in-Polygon namespace.  `portalsinpolygon` is set to `window.plugin.porta
 * [~portalsinpolygons](#wrapper..portalsinpolygons) : <code>object</code>
     * [.requiredPlugins](#wrapper..portalsinpolygons.requiredPlugins) : <code>Array</code>
     * [.layerChooserName](#wrapper..portalsinpolygons.layerChooserName)
-    * [.formattedPortalList(portals, guids)](#wrapper..portalsinpolygons.formattedPortalList) ⇒ <code>true</code> &#124; <code>false</code>
+    * [.formattedPortalList(portals)](#wrapper..portalsinpolygons.formattedPortalList) ⇒
     * [.getLayerClassName(layer)](#wrapper..portalsinpolygons.getLayerClassName) ⇒ <code>String</code>
     * [.getPortalGuidsFilteredByLayerGroup(portals)](#wrapper..portalsinpolygons.getPortalGuidsFilteredByLayerGroup) ⇒ <code>Array.&lt;string&gt;</code>
+    * [.normalizeDisplayBounds(bounds)](#wrapper..portalsinpolygons.normalizeDisplayBounds)
     * [.getToolboxControls()](#wrapper..portalsinpolygons.getToolboxControls) ⇒ <code>Object</code>
     * [.isPortalDisplayed(portal)](#wrapper..portalsinpolygons.isPortalDisplayed) ⇒ <code>Object</code> &#124; <code>null</code>
     * [.listContainedPortals()](#wrapper..portalsinpolygons.listContainedPortals)
@@ -251,20 +253,19 @@ Used when calling `window.isLayerGroupDisplayed(<String> name)`. E.g.,
 **Kind**: static property of <code>[portalsinpolygons](#wrapper..portalsinpolygons)</code>  
 <a name="wrapper..portalsinpolygons.formattedPortalList"></a>
 
-#### portalsinpolygons.formattedPortalList(portals, guids) ⇒ <code>true</code> &#124; <code>false</code>
+#### portalsinpolygons.formattedPortalList(portals) ⇒
 Gets and formats the portal information that will be used in the portal list display.
 <br>
 This function is based on a modified version of the
 `window.plugin.portalslist.getPortals` function.
 
 **Kind**: static method of <code>[portalsinpolygons](#wrapper..portalsinpolygons)</code>  
-**Returns**: <code>true</code> &#124; <code>false</code> - Returns true if there are one or more portals;
-	otherwise, returns false.  
+**Returns**: {Array<{portal:{Object}, values:{Array}, sortValues:{Array}>} Returns an array of
+	formatted portals.  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | portals | <code>Object</code> | An associative array of IITC portals. |
-| guids | <code>Array</code> | [Optional] An array of guids for getting portals from the portals object.    If not provided, the guids will be obtained from the portals object. |
 
 <a name="wrapper..portalsinpolygons.getLayerClassName"></a>
 
@@ -290,6 +291,15 @@ Returns a set of guids belonging to the portals filtered by the layer group sele
 | Param | Type | Description |
 | --- | --- | --- |
 | portals | <code>Object</code> | An associative array of IITC portal objects. |
+
+<a name="wrapper..portalsinpolygons.normalizeDisplayBounds"></a>
+
+#### portalsinpolygons.normalizeDisplayBounds(bounds)
+**Kind**: static method of <code>[portalsinpolygons](#wrapper..portalsinpolygons)</code>  
+
+| Param | Type |
+| --- | --- |
+| bounds | <code>L.LatLngBounds</code> | 
 
 <a name="wrapper..portalsinpolygons.getToolboxControls"></a>
 
@@ -369,6 +379,24 @@ The Leaflet LatLng class.
 
 **Kind**: global external  
 **See**: [Leaflet](http://leafletjs.com/) documentation for further information.  
+<a name="external_L.LatLng+isLeft"></a>
+
+### l.LatLng.isLeft(p1, p2) ⇒
+Tests if a point is left|on|right of an infinite line.
+<br><br>
+This is a JavaScript and Leaflet port of the `isLeft()` C++ function by Dan Sunday.
+
+**Kind**: instance method of <code>[L.LatLng](#external_L.LatLng)</code>  
+**Returns**: >0 for p2 left of the line through this point and p1,
+         =0 for p2 on the line,
+         <0 for p2 right of the line through this point an p1.  
+**See**: [Inclusion of a Point in a Polygon](http://geomalgorithms.com/a03-_inclusion.html) by Dan Sunday.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| p1 | <code>LatLng</code> | Point The reference line is defined by `this` LatLng to p1. |
+| p2 | <code>LatLng</code> | The point in question. |
+
 <a name="external_L.Polyline"></a>
 
 ## L.Polyline
@@ -376,6 +404,31 @@ The Leaflet Polyline class.
 
 **Kind**: global external  
 **See**: [Leaflet](http://leafletjs.com/) documentation for further information.  
+<a name="external_L.Polyline+getWindingNumber"></a>
+
+### l.Polyline.getWindingNumber(p)
+Test for a point in a polygon or on the bounding lines of the polygon.  The
+coordinates (L.LatLngs) for a GeodesicPolygon are set to follow the earth's
+curvature when the GeodesicPolygon object is created.  Since L.Polygon
+extends L.Polyline we can use the same method for both.  Although, for
+L.Polyline, we only get points on the line even if a collection of lines
+appear to make a polygon.
+<br><br>
+This is a JavaScript and Leaflet port of the `wn_PnPoly()` C++ function by Dan Sunday.
+Unlike the C++ version, this implementation does include points on the line and vertices.
+
+**Kind**: instance method of <code>[L.Polyline](#external_L.Polyline)</code>  
+**Retuns**: <code>Number</code> The winding number (=0 only when the point is outside)  
+**See**
+
+- [Inclusion of a Point in a Polygon](http://geomalgorithms.com/a03-_inclusion.html) by Dan Sunday.
+- [Leaflet.Geodesc](https://github.com/Fragger/Leaflet.Geodesic) for information about Leaflet.Geodesc by Fragger.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| p | <code>L.LatLng</code> | A point. |
+
 <a name="external_L.Polygon"></a>
 
 ## L.Polygon
