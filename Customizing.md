@@ -1,3 +1,9 @@
+# Topics
+
+* [Your Own Portal Lists](#Your Own Portal Lists)
+* [Using Non-display Functions](#Using Non-display Functions)
+
+# Your Own Portal Lists
 There are a couple of different ways to create your own portal lists.
 <blockquote>
 The function behind the "Portals In Map" control uses functions from the "show list of portals" IITC plugin that have been generalized to facilitate customized lists. In fact, the function behind the "Portals in Polygons" control uses the  
@@ -61,5 +67,6 @@ window.plugin.listallportals.setup = function init() {
 
 If you wanted to combine the "Portals in Polygons" with the `isHub()` filter for a "Hubs in Polygons" function, you could accomplish this using the same techniques as above, but use the `windows.plugin.portalsinpolygon.getContainedPortals()` function to get the portals.
 
-
+# Using Non-display Functions
+The functions `getPortalsInMapBounds` and `getContainedPortals` may be useful for applications other than displaying lists of portals.  For example, the `window.plugin.listhubs.getHubs` function shown above might be useful in another application.
 
