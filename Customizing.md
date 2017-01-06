@@ -70,3 +70,4 @@ If you wanted to combine the "Portals in Polygons" with the `isHub()` filter for
 # Using Non-display Functions
 The functions `getPortalsInMapBounds` and `getContainedPortals` may be useful for applications other than displaying lists of portals.  For example, the `window.plugin.listhubs.getHubs` function shown above might be useful in another application.
 
+Of course, the other functions within `windows.plugin.portalsinpolygon`maybe used as well.  Refer to the [API](https://github.com/hayeswise/iitc-portalsinpolygon/wiki/API) documentation or the source code for additional functions.
