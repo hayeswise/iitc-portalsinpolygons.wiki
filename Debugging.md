@@ -1,4 +1,8 @@
-If you are trying to debug issues in Portals-in-Polygons, thank you!
+If you are trying to debug or report issues in Portals-in-Polygons, thank you!
+
+Topics
+* Debugging with a Desktop Web Browser
+* Reporting Errors
 
 # Debugging with Desktop Web Browser
 If you encounter an problem, open your web browser's console window, and view the console window to view log messages and error messages.
@@ -32,4 +36,7 @@ Index,Title,GUID,Lng(X),Lat(Y),WindingNumber
 ```
 
 # Reporting a Error
-Use the project Issues page to report an error (see "Issues" link in the menu bar, above).  If you can find the error in the browser's console, upload a screen shot of a few lines before and after the error message so that I can see what was happening.  For example,
+Use the project Issues page to report an error (see "Issues" link in the menu bar, above).  
+* If possible, please provide the plugin version - if you are using Greasemonkey or Tampermonkey, get that from the Greasemonkey/Tampermonkey dashboard.
+* If you can find the error in the browser's console, upload a screen shot of a few lines before and after the error message so that I can see what was happening.  For example,
+![Staged error for documentation console log](https://github.com/hayeswise/iitc-portalsinpolygons/blob/master/docs/StagedErrorForDocumentation.png)
