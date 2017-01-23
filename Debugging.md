@@ -15,8 +15,8 @@ If you encounter an problem, open your web browser's console window, and view th
 If you have the browser console window open, the first time you click on one of the toolbox controls, you'll likely get a `Uncaught TypeError: L is not a constructor` exception.  Click the resume execution button.
 
 ![Uncaught Type Error L in the browser console](https://github.com/hayeswise/iitc-portalsinpolygons/blob/master/docs/UncaughtTypeErrorLIsNotAConstructor.png)
-This is a well known error in IITC and is apparently due to a symbol/name conflict between the stock Ingress Intel map code and the Leaflet module used by IITC. See [TypeError: L is not a constructor #964](https://github.com/iitc-project/ingress-intel-total-conversion/issues/964) if you want more information. 
 
+This is a well known error in IITC and is apparently due to a symbol/name conflict between the stock Ingress Intel map code and the Leaflet module used by IITC. See [TypeError: L is not a constructor #964](https://github.com/iitc-project/ingress-intel-total-conversion/issues/964) if you want more information. 
 
 ## Logs
 Currently, Portals-in-Polygons writes out much of the data it processes out to the console.  As such, this may be helpful in debugging issues.
